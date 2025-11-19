@@ -30,4 +30,13 @@ module.exports = defineConfig({
       },
     },
   ],
+  admin: {
+    vite: () => {
+      return {
+        server: {
+          allowedHosts: ["medusa.fourix.xyz", "storefront.fourix.xyz"],
+        },
+      };
+    },
+  },
 });

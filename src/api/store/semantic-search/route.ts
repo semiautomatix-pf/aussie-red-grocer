@@ -4,9 +4,7 @@ import {
   ContainerRegistrationKeys,
   QueryContext,
 } from "@medusajs/framework/utils";
-import {
-  defaultStoreProductFields,
-} from "@medusajs/medusa/api/store/products/query-config";
+import { defaultStoreProductFields } from "@medusajs/medusa/api/store/products/query-config";
 import { wrapProductsWithTaxPrices } from "@medusajs/medusa/api/store/products/helpers";
 import OpenAI from "openai";
 import pg from "pg";
@@ -20,7 +18,7 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
 });
 
-const DEFAULT_MAX_DISTANCE = 1.2;
+const DEFAULT_MAX_DISTANCE = 1.3;
 const graphProductFields = Array.from(
   new Set(
     defaultStoreProductFields
@@ -97,9 +95,8 @@ export async function GET(req: MedusaStoreRequest, res: MedusaResponse) {
     const context: Record<string, unknown> = {};
     if (req.pricingContext) {
       context["variants"] ??= {};
-      (context["variants"] as Record<string, unknown>)[
-        "calculated_price"
-      ] = QueryContext(req.pricingContext);
+      (context["variants"] as Record<string, unknown>)["calculated_price"] =
+        QueryContext(req.pricingContext);
     }
 
     const { data: productsData = [] } = await medusaQuery.graph({
@@ -123,7 +120,9 @@ export async function GET(req: MedusaStoreRequest, res: MedusaResponse) {
     );
     const orderedProducts = rows
       .map(({ id }) => productsById.get(id))
-      .filter((product): product is (typeof products)[number] => Boolean(product));
+      .filter((product): product is (typeof products)[number] =>
+        Boolean(product),
+      );
 
     return res.json({
       products: orderedProducts,

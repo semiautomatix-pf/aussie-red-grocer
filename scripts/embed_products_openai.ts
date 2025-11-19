@@ -1,3 +1,13 @@
+// CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
+// CREATE EXTENSION IF NOT EXISTS vector;
+
+// ALTER TABLE product
+//   DROP COLUMN IF EXISTS embedding;
+
+// ALTER TABLE product
+//   ADD COLUMN embedding vector(1536);
+
 import "dotenv/config";
 import OpenAI from "openai";
 import pg from "pg";

@@ -330,174 +330,83 @@ export default async function seedDemoData({ container }: ExecArgs) {
     input: {
       product_categories: [
         {
-          name: "Shirts",
+          name: "Pantry Essentials",
           is_active: true,
         },
         {
-          name: "Sweatshirts",
+          name: "Sauces & Preserves",
           is_active: true,
         },
         {
-          name: "Pants",
+          name: "Cheese & Dairy",
           is_active: true,
         },
         {
-          name: "Merch",
+          name: "Fresh Produce",
+          is_active: true,
+        },
+        {
+          name: "Butcher & Deli",
           is_active: true,
         },
       ],
     },
   });
 
+  const getCategoryId = (name: string) =>
+    categoryResult.find((cat) => cat.name === name)!.id;
+
   await createProductsWorkflow(container).run({
     input: {
       products: [
         {
-          title: "Medusa T-Shirt",
-          category_ids: [
-            categoryResult.find((cat) => cat.name === "Shirts")!.id,
-          ],
+          title: "Bronze-Cut Spaghetti",
+          category_ids: [getCategoryId("Pantry Essentials")],
           description:
-            "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
-          handle: "t-shirt",
-          weight: 400,
+            "Slow-dried durum wheat spaghetti with a porous bronze-cut texture that helps hearty Bolognese cling to every strand.",
+          handle: "bronze-cut-spaghetti",
+          weight: 500,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
           images: [
             {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+              url: "https://images.unsplash.com/photo-1528731708534-816fe59f90ab?auto=format&fit=crop&w=1200&q=80",
             },
             {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-back.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-white-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-white-back.png",
+              url: "https://images.unsplash.com/photo-1506354666786-959d6d497f1a?auto=format&fit=crop&w=1200&q=80",
             },
           ],
           options: [
             {
-              title: "Size",
-              values: ["S", "M", "L", "XL"],
-            },
-            {
-              title: "Color",
-              values: ["Black", "White"],
+              title: "Pack Size",
+              values: ["500g", "1kg"],
             },
           ],
           variants: [
             {
-              title: "S / Black",
-              sku: "SHIRT-S-BLACK",
+              title: "500g",
+              sku: "PASTA-SPAG-500",
               options: {
-                Size: "S",
-                Color: "Black",
+                "Pack Size": "500g",
               },
               prices: [
                 {
-                  amount: 10,
+                  amount: 7.9,
                   currency_code: "aud",
-                }
+                },
               ],
             },
             {
-              title: "S / White",
-              sku: "SHIRT-S-WHITE",
+              title: "1kg",
+              sku: "PASTA-SPAG-1KG",
               options: {
-                Size: "S",
-                Color: "White",
+                "Pack Size": "1kg",
               },
               prices: [
                 {
-                  amount: 10,
+                  amount: 12.9,
                   currency_code: "aud",
-                }
-              ],
-            },
-            {
-              title: "M / Black",
-              sku: "SHIRT-M-BLACK",
-              options: {
-                Size: "M",
-                Color: "Black",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "aud",
-                }
-              ],
-            },
-            {
-              title: "M / White",
-              sku: "SHIRT-M-WHITE",
-              options: {
-                Size: "M",
-                Color: "White",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "aud",
-                }
-              ],
-            },
-            {
-              title: "L / Black",
-              sku: "SHIRT-L-BLACK",
-              options: {
-                Size: "L",
-                Color: "Black",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "aud",
-                }
-              ],
-            },
-            {
-              title: "L / White",
-              sku: "SHIRT-L-WHITE",
-              options: {
-                Size: "L",
-                Color: "White",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "aud",
-                }
-              ],
-            },
-            {
-              title: "XL / Black",
-              sku: "SHIRT-XL-BLACK",
-              options: {
-                Size: "XL",
-                Color: "Black",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "aud",
-                }
-              ],
-            },
-            {
-              title: "XL / White",
-              sku: "SHIRT-XL-WHITE",
-              options: {
-                Size: "XL",
-                Color: "White",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "aud",
-                }
+                },
               ],
             },
           ],
@@ -508,81 +417,50 @@ export default async function seedDemoData({ container }: ExecArgs) {
           ],
         },
         {
-          title: "Medusa Sweatshirt",
-          category_ids: [
-            categoryResult.find((cat) => cat.name === "Sweatshirts")!.id,
-          ],
+          title: "Tuscan Extra Virgin Olive Oil",
+          category_ids: [getCategoryId("Pantry Essentials")],
           description:
-            "Reimagine the feeling of a classic sweatshirt. With our cotton sweatshirt, everyday essentials no longer have to be ordinary.",
-          handle: "sweatshirt",
-          weight: 400,
+            "Peppery cold-pressed olive oil from small Tuscan groves—use it to bloom soffritto aromatics or finish the dish.",
+          handle: "tuscan-extra-virgin-olive-oil",
+          weight: 1000,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
           images: [
             {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-back.png",
+              url: "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&w=1200&q=80",
             },
           ],
           options: [
             {
-              title: "Size",
-              values: ["S", "M", "L", "XL"],
+              title: "Bottle Size",
+              values: ["500ml", "1L"],
             },
           ],
           variants: [
             {
-              title: "S",
-              sku: "SWEATSHIRT-S",
+              title: "500ml Bottle",
+              sku: "OIL-TUSCAN-500",
               options: {
-                Size: "S",
+                "Bottle Size": "500ml",
               },
               prices: [
                 {
-                  amount: 10,
+                  amount: 19.9,
                   currency_code: "aud",
-                }
+                },
               ],
             },
             {
-              title: "M",
-              sku: "SWEATSHIRT-M",
+              title: "1L Bottle",
+              sku: "OIL-TUSCAN-1L",
               options: {
-                Size: "M",
+                "Bottle Size": "1L",
               },
               prices: [
                 {
-                  amount: 10,
+                  amount: 34.9,
                   currency_code: "aud",
-                }
-              ],
-            },
-            {
-              title: "L",
-              sku: "SWEATSHIRT-L",
-              options: {
-                Size: "L",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "aud",
-                }
-              ],
-            },
-            {
-              title: "XL",
-              sku: "SWEATSHIRT-XL",
-              options: {
-                Size: "XL",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "aud",
-                }
+                },
               ],
             },
           ],
@@ -593,81 +471,37 @@ export default async function seedDemoData({ container }: ExecArgs) {
           ],
         },
         {
-          title: "Medusa Sweatpants",
-          category_ids: [
-            categoryResult.find((cat) => cat.name === "Pants")!.id,
-          ],
+          title: "San Marzano Whole Tomatoes",
+          category_ids: [getCategoryId("Sauces & Preserves")],
           description:
-            "Reimagine the feeling of classic sweatpants. With our cotton sweatpants, everyday essentials no longer have to be ordinary.",
-          handle: "sweatpants",
+            "DOP-certified plum tomatoes packed with basil leaves for the sweet acidity a proper ragù needs.",
+          handle: "san-marzano-whole-tomatoes",
           weight: 400,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
           images: [
             {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-back.png",
+              url: "https://images.unsplash.com/photo-1457530378978-8bac673b8062?auto=format&fit=crop&w=1200&q=80",
             },
           ],
           options: [
             {
-              title: "Size",
-              values: ["S", "M", "L", "XL"],
+              title: "Can Size",
+              values: ["400g"],
             },
           ],
           variants: [
             {
-              title: "S",
-              sku: "SWEATPANTS-S",
+              title: "400g Can",
+              sku: "TOM-SANMARZANO-400",
               options: {
-                Size: "S",
+                "Can Size": "400g",
               },
               prices: [
                 {
-                  amount: 10,
+                  amount: 6.5,
                   currency_code: "aud",
-                }
-              ],
-            },
-            {
-              title: "M",
-              sku: "SWEATPANTS-M",
-              options: {
-                Size: "M",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "aud",
-                }
-              ],
-            },
-            {
-              title: "L",
-              sku: "SWEATPANTS-L",
-              options: {
-                Size: "L",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "aud",
-                }
-              ],
-            },
-            {
-              title: "XL",
-              sku: "SWEATPANTS-XL",
-              options: {
-                Size: "XL",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "aud",
-                }
+                },
               ],
             },
           ],
@@ -678,81 +512,268 @@ export default async function seedDemoData({ container }: ExecArgs) {
           ],
         },
         {
-          title: "Medusa Shorts",
-          category_ids: [
-            categoryResult.find((cat) => cat.name === "Merch")!.id,
-          ],
+          title: "Rustic Passata Sauce",
+          category_ids: [getCategoryId("Sauces & Preserves")],
           description:
-            "Reimagine the feeling of classic shorts. With our cotton shorts, everyday essentials no longer have to be ordinary.",
-          handle: "shorts",
-          weight: 400,
+            "Silky strained tomatoes simmered with sea salt for topping up sauce pots without diluting flavor.",
+          handle: "rustic-passata",
+          weight: 700,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
           images: [
             {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/shorts-vintage-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/shorts-vintage-back.png",
+              url: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80",
             },
           ],
           options: [
             {
-              title: "Size",
-              values: ["S", "M", "L", "XL"],
+              title: "Bottle Size",
+              values: ["720ml"],
             },
           ],
           variants: [
             {
-              title: "S",
-              sku: "SHORTS-S",
+              title: "720ml Bottle",
+              sku: "PASSATA-RUSTIC-720",
               options: {
-                Size: "S",
+                "Bottle Size": "720ml",
               },
               prices: [
                 {
-                  amount: 10,
+                  amount: 7.2,
                   currency_code: "aud",
-                }
+                },
+              ],
+            },
+          ],
+          sales_channels: [
+            {
+              id: defaultSalesChannel[0].id,
+            },
+          ],
+        },
+        {
+          title: "Parmigiano Reggiano DOP",
+          category_ids: [getCategoryId("Cheese & Dairy")],
+          description:
+            "24-month Parmigiano wedges ready for grating over steaming plates of spaghetti Bolognese.",
+          handle: "parmigiano-reggiano",
+          weight: 200,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          images: [
+            {
+              url: "https://images.unsplash.com/photo-1543357480-c60d40007a5b?auto=format&fit=crop&w=1200&q=80",
+            },
+          ],
+          options: [
+            {
+              title: "Wedge Size",
+              values: ["200g", "400g"],
+            },
+          ],
+          variants: [
+            {
+              title: "200g Wedge",
+              sku: "PARM-200",
+              options: {
+                "Wedge Size": "200g",
+              },
+              prices: [
+                {
+                  amount: 12.5,
+                  currency_code: "aud",
+                },
               ],
             },
             {
-              title: "M",
-              sku: "SHORTS-M",
+              title: "400g Wedge",
+              sku: "PARM-400",
               options: {
-                Size: "M",
+                "Wedge Size": "400g",
               },
               prices: [
                 {
-                  amount: 10,
+                  amount: 23.9,
                   currency_code: "aud",
-                }
+                },
+              ],
+            },
+          ],
+          sales_channels: [
+            {
+              id: defaultSalesChannel[0].id,
+            },
+          ],
+        },
+        {
+          title: "Fresh Genovese Basil",
+          category_ids: [getCategoryId("Fresh Produce")],
+          description:
+            "Fragrant basil bunches harvested at dawn—tear over plated bowls for brightness.",
+          handle: "fresh-genovese-basil",
+          weight: 50,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          images: [
+            {
+              url: "https://images.unsplash.com/photo-1476513501376-1c97f3f43f2f?auto=format&fit=crop&w=1200&q=80",
+            },
+          ],
+          options: [
+            {
+              title: "Bunch Size",
+              values: ["Single"],
+            },
+          ],
+          variants: [
+            {
+              title: "Single Bunch",
+              sku: "HERB-BASIL-BUNCH",
+              options: {
+                "Bunch Size": "Single",
+              },
+              prices: [
+                {
+                  amount: 4.5,
+                  currency_code: "aud",
+                },
+              ],
+            },
+          ],
+          sales_channels: [
+            {
+              id: defaultSalesChannel[0].id,
+            },
+          ],
+        },
+        {
+          title: "Soffritto Vegetable Mix",
+          category_ids: [getCategoryId("Fresh Produce")],
+          description:
+            "Pre-diced carrot, celery, and onion base—saves prep time while keeping that sweet soffritto depth.",
+          handle: "soffritto-vegetable-mix",
+          weight: 300,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          images: [
+            {
+              url: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=1200&q=80",
+            },
+          ],
+          options: [
+            {
+              title: "Tray Size",
+              values: ["300g"],
+            },
+          ],
+          variants: [
+            {
+              title: "300g Tray",
+              sku: "VEG-SOFFRITTO-TRIO",
+              options: {
+                "Tray Size": "300g",
+              },
+              prices: [
+                {
+                  amount: 5.5,
+                  currency_code: "aud",
+                },
+              ],
+            },
+          ],
+          sales_channels: [
+            {
+              id: defaultSalesChannel[0].id,
+            },
+          ],
+        },
+        {
+          title: "Grass-Fed Beef Mince",
+          category_ids: [getCategoryId("Butcher & Deli")],
+          description:
+            "Coarse-ground Australian beef chuck with enough fat to stay juicy through long simmers.",
+          handle: "grass-fed-beef-mince",
+          weight: 500,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          images: [
+            {
+              url: "https://images.unsplash.com/photo-1608039829574-06a29fdda750?auto=format&fit=crop&w=1200&q=80",
+            },
+          ],
+          options: [
+            {
+              title: "Pack Size",
+              values: ["500g", "1kg"],
+            },
+          ],
+          variants: [
+            {
+              title: "500g Pack",
+              sku: "BEEF-MINCE-500",
+              options: {
+                "Pack Size": "500g",
+              },
+              prices: [
+                {
+                  amount: 13.9,
+                  currency_code: "aud",
+                },
               ],
             },
             {
-              title: "L",
-              sku: "SHORTS-L",
+              title: "1kg Pack",
+              sku: "BEEF-MINCE-1KG",
               options: {
-                Size: "L",
+                "Pack Size": "1kg",
               },
               prices: [
                 {
-                  amount: 10,
+                  amount: 25.9,
                   currency_code: "aud",
-                }
+                },
               ],
             },
+          ],
+          sales_channels: [
             {
-              title: "XL",
-              sku: "SHORTS-XL",
+              id: defaultSalesChannel[0].id,
+            },
+          ],
+        },
+        {
+          title: "Smoked Pancetta Battuto",
+          category_ids: [getCategoryId("Butcher & Deli")],
+          description:
+            "Lightly smoked pancetta cubes that render down to build the savory base of the sauce.",
+          handle: "smoked-pancetta-battuto",
+          weight: 200,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          images: [
+            {
+              url: "https://images.unsplash.com/photo-1481931098730-318b6f776db0?auto=format&fit=crop&w=1200&q=80",
+            },
+          ],
+          options: [
+            {
+              title: "Pack Size",
+              values: ["200g"],
+            },
+          ],
+          variants: [
+            {
+              title: "200g Cubes",
+              sku: "PANCETTA-BATTUTO-200",
               options: {
-                Size: "XL",
+                "Pack Size": "200g",
               },
               prices: [
                 {
-                  amount: 10,
+                  amount: 11.9,
                   currency_code: "aud",
-                }
+                },
               ],
             },
           ],
@@ -766,6 +787,7 @@ export default async function seedDemoData({ container }: ExecArgs) {
     },
   });
   logger.info("Finished seeding product data.");
+
 
   logger.info("Seeding inventory levels.");
 
